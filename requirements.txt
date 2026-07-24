@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+python-multipart
+numpy
+rasterio
+pystac-client
+plotly
+scipy
+pillow
+matplotlib
