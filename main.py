@@ -1,16 +1,3 @@
-"""
-ANDES-DT API — backend FastAPI que expone como endpoints REST la misma
-lógica que tenía tu app Streamlit (búsqueda STAC, preview, recorte,
-segmentación por reglas y gemelo digital 3D).
-
-Correr localmente:
-    pip install -r requirements.txt
-    uvicorn main:app --host 0.0.0.0 --port 8000 --reload
-
-Desde el emulador Android, la app Flutter debe apuntar a http://10.0.2.2:8000
-Desde un celular físico, a la IP local de tu PC, ej. http://192.168.1.50:8000
-"""
-
 import io
 import base64
 from typing import Optional
@@ -46,10 +33,7 @@ CATALOG_URL = "https://earth-search.aws.element84.com/v1"
 PREVIEW_MAX_DIM = 900
 NIVEL_LAGO = 3807.21
 
-
-# ============================================================
-# Esquemas (equivalentes a los parámetros que usabas en Streamlit)
-# ============================================================
+# Esquemas 
 class SearchRequest(BaseModel):
     min_lon: float
     min_lat: float
@@ -83,9 +67,7 @@ class CropRequest(BaseModel):
     size: float
 
 
-# ============================================================
-# Helpers (idénticos en espíritu a las funciones de tu Streamlit)
-# ============================================================
+# Helpers 
 def png_bytes_from_rgb01(rgb01: np.ndarray) -> bytes:
     arr8 = (np.clip(rgb01, 0, 1) * 255).astype(np.uint8)
     buf = io.BytesIO()
@@ -187,9 +169,7 @@ def exportar_malla_obj(malla: np.ndarray, chip_8bit: np.ndarray) -> bytes:
     return (v_block + "\n" + f_block).encode("utf-8")
 
 
-# ============================================================
 # Endpoints
-# ============================================================
 @app.get("/health")
 def health():
     return {"status": "ok"}
