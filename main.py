@@ -81,8 +81,6 @@ def rgb01_from_png_bytes(data: bytes) -> np.ndarray:
 
 
 def calcular_mascara(chip: np.ndarray) -> np.ndarray:
-    """Segmentación por reglas: brillo + exceso de verde (la que de verdad
-    se usaba en tu app; el U-Net original no afectaba el resultado)."""
     R, G, B = chip[:, :, 0], chip[:, :, 1], chip[:, :, 2]
     brillo = (R + G + B) / 3.0
     exceso_verde = 2 * G - R - B
